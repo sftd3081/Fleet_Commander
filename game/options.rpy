@@ -146,9 +146,11 @@ default preferences.afm_time = 15
 define config.save_directory = "Fleet_Commander"
 
 
-## Disable migration from an older, less secure save integrity system.
+## Disable migration on Ren'Py versions that expose this setting.
 
-define config.save_token_ecdsa = False
+init python:
+    if hasattr(renpy.config, "save_token_ecdsa"):
+        config.save_token_ecdsa = False
 
 
 ## Icon ########################################################################
