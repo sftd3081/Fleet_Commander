@@ -1,5 +1,3 @@
-define config.name = "Fleet Commander"
-
 label start:
     scene expression Solid("#111b2b")
     "The Hyperion, flagship of the First Fleet, travels between the stars of the Hundred Worlds of Man."
@@ -21,16 +19,16 @@ label start:
     katie concerned "I'm worried about more than fatigue. You've isolated yourself, and you've admitted that the lack of intimacy is weighing on you."
 
     menu:
-        "How does Ronaldus answer?":
-            "Admit that she has a point.":
-                ronaldus concerned "I haven't made room for anyone in my life for a long time. Perhaps it shows."
-                katie happy "Thank you for trusting me enough to say that."
-            "Defend his focus on duty.":
-                ronaldus neutral "Duty has always come first. I thought that was what the fleet needed."
-                katie concerned "It needs a commander with a life beyond his duty, too."
-            "Ask what she has in mind.":
-                ronaldus neutral "I assume you haven't brought this up without a proposal."
-                katie happy "You know me well, sir. I do have one."
+        "How does Ronaldus answer?"
+        "Admit that she has a point.":
+            ronaldus concerned "I haven't made room for anyone in my life for a long time. Perhaps it shows."
+            katie happy "Thank you for trusting me enough to say that."
+        "Defend his focus on duty.":
+            ronaldus neutral "Duty has always come first. I thought that was what the fleet needed."
+            katie concerned "It needs a commander with a life beyond his duty, too."
+        "Ask what she has in mind.":
+            ronaldus neutral "I assume you haven't brought this up without a proposal."
+            katie happy "You know me well, sir. I do have one."
 
     katie neutral "As madam of your household, I've arranged for a small group of adult attendants to join us. They volunteered, and their comfort and choices matter as much as yours."
     ronaldus neutral "A household? On a battlecruiser?"
