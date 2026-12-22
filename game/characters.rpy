@@ -1,0 +1,56 @@
+define ronaldus = Character("First Speaker Ronaldus Magnus", color="#89c9ff", image="ronaldus")
+define katie = Character("Colonel Katie Forester", color="#ff9f80", image="katie")
+define nicole = Character("Attendant Nicole Roberts", color="#ffd875", image="nicole")
+define allison = Character("Attendant Allison Hicks", color="#f99bac", image="allison")
+define katherine = Character("Attendant Katherine Reese", color="#c6a9ff", image="katherine")
+
+define crew = {
+    "ronaldus": {
+        "name": "Ronaldus Magnus", "rank": "First Speaker", "age": 48,
+        "role": "Commander of the First Fleet of the Hundred Worlds of Man",
+        "details": "Single; 6 ft 2 in; 220 lbs.",
+        "color": "#89c9ff",
+    },
+    "katie": {
+        "name": "Katie Forester", "rank": "Colonel", "age": 35,
+        "role": "The commander's chief assistant and harem madam",
+        "details": "Black hair; 5 ft 7 in; 140 lbs; 36D-24-36.",
+        "color": "#ff9f80",
+    },
+    "nicole": {
+        "name": "Nicole Roberts", "rank": "Second-Class Attendant", "age": 18,
+        "role": "First harem attendant",
+        "details": "Blonde hair; 5 ft 6 in; 110 lbs; 32DD-20-32.",
+        "color": "#ffd875",
+    },
+    "allison": {
+        "name": "Allison Hicks", "rank": "Second-Class Attendant", "age": 18,
+        "role": "Second harem attendant",
+        "details": "Red hair; 5 ft 2 in; 95 lbs; 30B-18-30.",
+        "color": "#f99bac",
+    },
+    "katherine": {
+        "name": "Katherine Reese", "rank": "Second-Class Attendant", "age": 18,
+        "role": "Third harem attendant",
+        "details": "Black hair; 5 ft 8 in; 120 lbs; 34DD-22-34.",
+        "color": "#c6a9ff",
+    },
+}
+
+# Replace these labeled placeholders with commissioned expression and outfit art.
+init python:
+    for person, profile in crew.items():
+        for expression in ("neutral", "happy", "concerned"):
+            renpy.image(("side", person, expression), Composite(
+                (150, 150),
+                (0, 0), Solid(profile["color"], xysize=(150, 150)),
+                (10, 48), Text(profile["name"].split()[0] + "\n" + expression,
+                               color="#101522", size=22)))
+        for outfit in ("uniform", "casual", "training"):
+            renpy.image((person, outfit), Composite(
+                (280, 480),
+                (0, 0), Solid(profile["color"], xysize=(280, 480)),
+                (20, 200), Text(profile["name"] + "\n" + outfit,
+                                color="#101522", size=25)))
+
+default met_crew = ["ronaldus", "katie"]
