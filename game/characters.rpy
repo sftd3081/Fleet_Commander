@@ -2,7 +2,7 @@ define ronaldus = Character("First Speaker Ronaldus Magnus", color="#89c9ff", im
 define katie = Character("Colonel Katie Forester", color="#ff9f80", image="katie")
 define nicole = Character("Attendant Nicole Roberts", color="#ffd875", image="nicole")
 define allison = Character("Attendant Allison Hicks", color="#f99bac", image="allison")
-define katherine = Character("Attendant Katherine Reese", color="#c6a9ff", image="katherine")
+define madison = Character("Attendant Madison Reese", color="#c6a9ff", image="madison")
 
 define crew = {
     "ronaldus": {
@@ -29,8 +29,8 @@ define crew = {
         "details": "Red hair; 5 ft 2 in; 95 lbs; 30B-18-30.",
         "color": "#f99bac",
     },
-    "katherine": {
-        "name": "Katherine Reese", "rank": "Second-Class Attendant", "age": 18,
+    "madison": {
+        "name": "Madison Reese", "rank": "Second-Class Attendant", "age": 18,
         "role": "Third harem attendant",
         "details": "Black hair; 5 ft 8 in; 120 lbs; 34DD-22-34.",
         "color": "#c6a9ff",
@@ -67,12 +67,22 @@ init python:
         for outfit in ("uniform", "casual", "training"):
             outfit_path = "images/{}/{}.png".format(person, outfit)
             if renpy.loadable(outfit_path):
-                renpy.image((person, outfit), outfit_path)
+                outfit_image = outfit_path
             else:
-                renpy.image((person, outfit), Composite(
+                outfit_image = Composite(
                     (280, 480),
                     (0, 0), Solid(profile["color"], xysize=(280, 480)),
                     (20, 200), Text(profile["name"] + "\n" + outfit,
-                                    color="#101522", size=25)))
+                                    color="#101522", size=25))
+
+            renpy.image((person, outfit), outfit_image)
+            for expression in ("neutral", "happy", "concerned"):
+                renpy.image((person, outfit, expression), outfit_image)
 
 default met_crew = ["ronaldus", "katie"]
+
+label after_load:
+    # Preserve the contact in saves made before Madison was renamed.
+    if "katherine" in met_crew:
+        $ met_crew = ["madison" if person == "katherine" else person for person in met_crew]
+    return

@@ -3,6 +3,7 @@ label start:
     "The Hyperion, flagship of the First Fleet, travels between the stars of the Hundred Worlds of Man."
     "Its commander has a fleet to lead, a ship full of people depending on him, and very little time left for himself."
 
+    show ronaldus uniform at left
     show katie uniform at right
     katie concerned "First Speaker? Your morning briefing is ready. So is the report you asked me not to soften."
     ronaldus neutral "That sounds ominous, Colonel. Come in."
@@ -34,7 +35,7 @@ label start:
     ronaldus neutral "A household? On a battlecruiser?"
     katie happy "The Hyperion has a dormitory, a study, a training gym, and more than enough room for a little humanity."
     katie neutral "Nicole Roberts is the first person I'd like you to meet. She's eighteen, a second-class attendant, and eager to find her place aboard."
-    katie neutral "Allison Hicks and Katherine Reese are also eighteen and hold the same rank. They'll be settling into the dormitory. You can meet them when you're ready."
+    katie neutral "Allison Hicks and Madison Reese are also eighteen and hold the same rank. They'll be settling into the dormitory. You can meet them when you're ready."
     ronaldus concerned "And if any of them decide this isn't for them?"
     katie neutral "Then we respect that. Nobody owes you affection because of your rank. Start with a conversation and see where it leads."
     ronaldus neutral "You've thought of everything."
@@ -49,21 +50,28 @@ label start:
             ronaldus concerned "Give me a moment to put the reports away. I'd rather give her my attention."
             katie happy "A promising start."
 
-    show nicole uniform at left
+    hide katie
+    show nicole uniform at right
     nicole concerned "Second-Class Attendant Nicole Roberts reporting, First Speaker. Colonel."
     ronaldus happy "Welcome aboard, Nicole. You can relax; this isn't an inspection."
     nicole happy "Thank you, sir. I wasn't sure what to expect from the commander of an entire fleet."
     ronaldus neutral "Today, apparently, someone who needs to be reminded to answer his calls."
+    hide nicole
+    show katie uniform at right
     katie happy "He's learning."
+    hide katie
+    show nicole uniform at right
     nicole happy "Then perhaps I can learn the ship while you learn to take a break. I came aboard because I wanted a new start, not just another assignment."
     ronaldus neutral "That's a good reason. What would make this feel like a good start?"
     nicole neutral "Getting to know the people here, I think. And finding out where I can be useful without pretending to be someone else."
     ronaldus happy "That sounds fair. We'll take it one conversation at a time."
     nicole happy "I'd like that."
     $ met_crew.append("nicole")
+    hide nicole
+    show katie uniform at right
     katie neutral "I've added Nicole to your phone. You can check the profiles of people you've met and contact them from there."
     katie neutral "For now, the bridge is waiting. The morning fleet exercise will help you settle into command. Afterwards, the rest of the ship is yours to explore."
     ronaldus neutral "Thank you, both. Let's see what the day brings."
-    hide nicole
     hide katie
+    hide ronaldus
     jump ship_loop
