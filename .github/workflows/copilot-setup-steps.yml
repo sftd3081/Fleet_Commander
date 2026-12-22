@@ -1,0 +1,29 @@
+yaml
+name: "Copilot Setup Steps"
+
+# Allows you to manually test the setup workflow in the Actions tab
+on:
+  workflow_dispatch:
+
+jobs:
+  # The job name must be exactly 'copilot-setup-steps'
+  copilot-setup-steps:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download and install Ren'Py 8.6.2 SDK
+        run: |
+          sudo mkdir -p /opt/renpy
+          curl -fL "https://github.com" -o /tmp/renpy-sdk.tar.bz2
+          sudo tar -xjf /tmp/renpy-sdk.tar.bz2 -C /opt/renpy --strip-components=1
+          rm /tmp/renpy-sdk.tar.bz2
+          echo "/opt/renpy" >> "$GITHUB_PATH"
+
+      - name: Verify Ren'Py installation
+        run: |
+          /opt/renpy/renpy.sh --version
