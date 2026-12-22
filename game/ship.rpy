@@ -7,6 +7,14 @@ default location = "State Room"
 default fleet_exercises = 0
 default training_sessions = 0
 
+init python:
+    def ship_background(room):
+        image_path = "images/backgrounds/{}.png".format(
+            room.lower().replace(" ", "_"))
+        if renpy.loadable(image_path):
+            return Image(image_path)
+        return Solid("#111b2b")
+
 screen ship_hub():
     tag menu
     frame:
@@ -46,7 +54,7 @@ screen ship_hub():
                     text "The fleet exercise is available on the bridge." size 19
 
 label ship_loop:
-    scene expression Solid("#111b2b")
+    scene expression ship_background(location)
     call screen ship_hub
     $ destination, choice = _return
     if destination == "travel":

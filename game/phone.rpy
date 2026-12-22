@@ -20,6 +20,7 @@ screen phone():
             vbox:
                 spacing 12
                 text crew[selected]["name"] color crew[selected]["color"] size 32
+                add ("portrait", selected) xsize 220 ysize 220
                 text ("Rank: " + crew[selected]["rank"]) size 22
                 text ("Age: " + str(crew[selected]["age"])) size 22
                 text ("Role: " + crew[selected]["role"]) size 22
