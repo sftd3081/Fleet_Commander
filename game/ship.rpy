@@ -81,16 +81,16 @@ label advance_time:
 label fleet_exercise:
     "On the bridge, the watch presents a simulated convoy under threat. Your orders will decide the fleet's response."
     menu:
-        "Choose your opening order.":
-            "Shield the convoy with the cruisers.":
-                ronaldus neutral "Cruisers, form a screen around the transports. Keep their escape route open."
-                "The convoy escapes intact while the escorts drive the raiders away."
-            "Hold formation and gather information.":
-                ronaldus neutral "Maintain formation. Sensors, identify the attackers before we commit."
-                "The fleet identifies a feint and intercepts the real attack, though the convoy loses time."
-            "Pursue the raiders immediately.":
-                ronaldus neutral "Fast ships, pursue. The rest of the fleet stays with the convoy."
-                "The raiders retreat, but the exercise reveals a gap in the escort screen."
+        "Choose your opening order."
+        "Shield the convoy with the cruisers.":
+            ronaldus neutral "Cruisers, form a screen around the transports. Keep their escape route open."
+            "The convoy escapes intact while the escorts drive the raiders away."
+        "Hold formation and gather information.":
+            ronaldus neutral "Maintain formation. Sensors, identify the attackers before we commit."
+            "The fleet identifies a feint and intercepts the real attack, though the convoy loses time."
+        "Pursue the raiders immediately.":
+            ronaldus neutral "Fast ships, pursue. The rest of the fleet stays with the convoy."
+            "The raiders retreat, but the exercise reveals a gap in the escort screen."
     $ fleet_exercises += 1
     katie neutral "Exercise complete. I'll file the results for tomorrow's briefing."
     call advance_time
@@ -99,39 +99,39 @@ label fleet_exercise:
 label dormitory:
     "The attendants' dormitory is a shared space. You announce yourself before entering."
     menu:
-        "Whom would you like to speak with?":
-            "Nicole":
-                show nicole casual at left
-                nicole happy "Hello, Commander. I'm beginning to find my way around."
-                ronaldus neutral "Let me know if there's anything you need."
-                nicole neutral "I will. Thank you for asking."
-                hide nicole
-            "Allison":
-                show allison casual at left
-                if "allison" not in met_crew:
-                    allison concerned "Second-Class Attendant Allison Hicks, sir. I'm eighteen, and I just finished unpacking."
-                    ronaldus happy "Welcome aboard, Allison. There's no rush to settle in."
-                    allison happy "Thanks. I was hoping to explore the study after I found it."
-                    $ met_crew.append("allison")
-                    "Allison is now available in your phone."
-                else:
-                    allison happy "I found the study! There are enough books there to keep me busy for months."
-                    ronaldus neutral "I'll ask you for a recommendation sometime."
-                hide allison
-            "Katherine":
-                show katherine casual at left
-                if "katherine" not in met_crew:
-                    katherine neutral "Second-Class Attendant Katherine Reese. I'm eighteen. It's a pleasure to meet you, First Speaker."
-                    ronaldus happy "The pleasure is mine. How are you finding the Hyperion?"
-                    katherine happy "A little intimidating, but the gym already feels familiar. I'm looking forward to meeting everyone."
-                    $ met_crew.append("katherine")
-                    "Katherine is now available in your phone."
-                else:
-                    katherine happy "The gym's equipment is excellent. Have you had a chance to try it?"
-                    ronaldus neutral "It's on my list."
-                hide katherine
-            "Leave":
-                return
+        "Whom would you like to speak with?"
+        "Nicole":
+            show nicole casual at left
+            nicole happy "Hello, Commander. I'm beginning to find my way around."
+            ronaldus neutral "Let me know if there's anything you need."
+            nicole neutral "I will. Thank you for asking."
+            hide nicole
+        "Allison":
+            show allison casual at left
+            if "allison" not in met_crew:
+                allison concerned "Second-Class Attendant Allison Hicks, sir. I'm eighteen, and I just finished unpacking."
+                ronaldus happy "Welcome aboard, Allison. There's no rush to settle in."
+                allison happy "Thanks. I was hoping to explore the study after I found it."
+                $ met_crew.append("allison")
+                "Allison is now available in your phone."
+            else:
+                allison happy "I found the study! There are enough books there to keep me busy for months."
+                ronaldus neutral "I'll ask you for a recommendation sometime."
+            hide allison
+        "Katherine":
+            show katherine casual at left
+            if "katherine" not in met_crew:
+                katherine neutral "Second-Class Attendant Katherine Reese. I'm eighteen. It's a pleasure to meet you, First Speaker."
+                ronaldus happy "The pleasure is mine. How are you finding the Hyperion?"
+                katherine happy "A little intimidating, but the gym already feels familiar. I'm looking forward to meeting everyone."
+                $ met_crew.append("katherine")
+                "Katherine is now available in your phone."
+            else:
+                katherine happy "The gym's equipment is excellent. Have you had a chance to try it?"
+                ronaldus neutral "It's on my list."
+            hide katherine
+        "Leave":
+            return
     call advance_time
     return
 
