@@ -37,20 +37,42 @@ define crew = {
     },
 }
 
-# Replace these labeled placeholders with commissioned expression and outfit art.
+# Character art lives in images/<character>/:
+#   portrait.png
+#   side_neutral.png, side_happy.png, side_concerned.png
+#   uniform.png, casual.png, training.png
 init python:
     for person, profile in crew.items():
+        portrait_path = "images/{}/portrait.png".format(person)
+        if renpy.loadable(portrait_path):
+            renpy.image(("portrait", person), portrait_path)
+        else:
+            renpy.image(("portrait", person), Composite(
+                (300, 300),
+                (0, 0), Solid(profile["color"], xysize=(300, 300)),
+                (20, 125), Text(profile["name"] + "\nportrait",
+                                color="#101522", size=28)))
+
         for expression in ("neutral", "happy", "concerned"):
-            renpy.image(("side", person, expression), Composite(
-                (150, 150),
-                (0, 0), Solid(profile["color"], xysize=(150, 150)),
-                (10, 48), Text(profile["name"].split()[0] + "\n" + expression,
-                               color="#101522", size=22)))
+            side_path = "images/{}/side_{}.png".format(person, expression)
+            if renpy.loadable(side_path):
+                renpy.image(("side", person, expression), side_path)
+            else:
+                renpy.image(("side", person, expression), Composite(
+                    (150, 150),
+                    (0, 0), Solid(profile["color"], xysize=(150, 150)),
+                    (10, 48), Text(profile["name"].split()[0] + "\n" + expression,
+                                   color="#101522", size=22)))
+
         for outfit in ("uniform", "casual", "training"):
-            renpy.image((person, outfit), Composite(
-                (280, 480),
-                (0, 0), Solid(profile["color"], xysize=(280, 480)),
-                (20, 200), Text(profile["name"] + "\n" + outfit,
-                                color="#101522", size=25)))
+            outfit_path = "images/{}/{}.png".format(person, outfit)
+            if renpy.loadable(outfit_path):
+                renpy.image((person, outfit), outfit_path)
+            else:
+                renpy.image((person, outfit), Composite(
+                    (280, 480),
+                    (0, 0), Solid(profile["color"], xysize=(280, 480)),
+                    (20, 200), Text(profile["name"] + "\n" + outfit,
+                                    color="#101522", size=25)))
 
 default met_crew = ["ronaldus", "katie"]

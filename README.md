@@ -21,9 +21,14 @@ phone. The phone shows known characters' profiles and lets you contact them.
 ## Extending the game
 
 - `game/characters.rpy` contains character definitions, profile data, and
-  labeled placeholder portraits and sprites. Replace the placeholders with
-  expression images named `side <character> <expression>` and outfit images
-  named `<character> <outfit>`.
+  placeholder portraits and sprites. Add art under `game/images/<character>/`:
+  `portrait.png`, `side_neutral.png`, `side_happy.png`, `side_concerned.png`,
+  and `uniform.png`, `casual.png`, `training.png`. Portraits display in the
+  phone; side images are used for dialogue, and outfit images are used for
+  character sprites. Missing files continue to use placeholders.
+- Add room backgrounds under `game/images/backgrounds/`, named
+  `state_room.png`, `bridge.png`, `dormitory.png`, `training_gym.png`, and
+  `study.png`. Missing backgrounds use the default dark color.
 - `game/script.rpy` contains the introduction.
 - `game/ship.rpy` contains locations, the daily clock, and activities.
 - `game/phone.rpy` contains the phone and contact interactions.

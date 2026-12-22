@@ -1,5 +1,5 @@
 label start:
-    scene expression Solid("#111b2b")
+    scene expression ship_background("State Room")
     "The Hyperion, flagship of the First Fleet, travels between the stars of the Hundred Worlds of Man."
     "Its commander has a fleet to lead, a ship full of people depending on him, and very little time left for himself."
 
