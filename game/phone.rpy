@@ -27,6 +27,8 @@ screen phone():
                 text crew[selected]["details"] size 22
                 if selected == "ronaldus":
                     text ("Fleet exercises completed: " + str(fleet_exercises)) size 22
+                    text ("Exercise results: {} successful, {} partial, {} failed".format(
+                        fleet_results["success"], fleet_results["partial"], fleet_results["failure"])) size 20
                     text ("Training sessions: " + str(training_sessions)) size 22
                 else:
                     textbutton "Contact" action Return(selected)
