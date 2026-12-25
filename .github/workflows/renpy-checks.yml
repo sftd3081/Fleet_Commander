@@ -1,0 +1,27 @@
+name: Ren'Py checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Ren'Py
+        run: bash .github/scripts/install-renpy.sh
+      - name: Install virtual display
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb xauth
+      - name: Lint
+        run: /opt/renpy/renpy.sh "$GITHUB_WORKSPACE" lint
+      - name: Run tests
+        run: |
+          SDL_AUDIODRIVER=dummy xvfb-run -a \
+            --server-args="-screen 0 1920x1080x24" \
+            /opt/renpy/renpy.sh "$GITHUB_WORKSPACE" test
